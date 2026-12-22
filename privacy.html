@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1115" media="(prefers-color-scheme: dark)">
+  <title>Политика конфиденциальности: Накатом</title>
+  <meta name="description" content="Политика конфиденциальности iOS-приложения Накатом. Мы не собираем, не храним на своих серверах и не передаем третьим лицам персональные данные.">
+  <link rel="icon" type="image/png" href="app-icon.png">
+  <link rel="apple-touch-icon" href="app-icon.png">
+  <style>
+    :root {
+      --bg: #F5F6F8;
+      --surface: #FFFFFF;
+      --surface-elevated: #ECEFF3;
+      --border: #E1E5EC;
+      --text: #12151C;
+      --text-secondary: #555E6F;
+      --accent: #1E5EFF;
+      --accent-hover: #154CE0;
+      --accent-soft: #EBF1FF;
+      --ok: #17804B;
+      --ok-soft: #E7F5EE;
+      --glass-bg: rgba(245, 246, 248, 0.78);
+      --glass-border: rgba(18, 21, 28, 0.08);
+      --card-shadow: 0 1px 2px rgba(18, 21, 28, 0.04), 0 8px 24px rgba(18, 21, 28, 0.035);
+      --radius-card: 22px;
+      --radius-inner: 16px;
+      --radius-pill: 999px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0F1115;
+        --surface: #181B22;
+        --surface-elevated: #232833;
+        --border: #2B313F;
+        --text: #F3F5F8;
+        --text-secondary: #9CA5B7;
+        --accent: #4C82FF;
+        --accent-hover: #6B99FF;
+        --accent-soft: #1A2744;
+        --ok: #34C77B;
+        --ok-soft: rgba(52, 199, 123, 0.14);
+        --glass-bg: rgba(15, 17, 21, 0.78);
+        --glass-border: rgba(243, 245, 248, 0.09);
+        --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 28px rgba(0, 0, 0, 0.22);
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.62;
+      color: var(--text);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding-left: max(20px, env(safe-area-inset-left));
+      padding-right: max(20px, env(safe-area-inset-right));
+    }
+
+    .dot {
+      display: inline-block;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background-color: var(--text-secondary);
+      opacity: 0.6;
+      flex-shrink: 0;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: var(--glass-bg);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 56px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      min-height: 44px;
+      flex-shrink: 0;
+    }
+
+    .brand:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 22.37%;
+      display: block;
+      box-shadow: 0 1px 3px rgba(18, 21, 28, 0.16);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color 150ms ease, background-color 150ms ease;
+    }
+
+    .nav a:hover {
+      color: var(--text);
+      background-color: var(--surface-elevated);
+      text-decoration: none;
+    }
+
+    main {
+      padding: 40px 0 64px;
+    }
+
+    .doc-header {
+      margin-bottom: 24px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      margin-bottom: 14px;
+      border-radius: var(--radius-pill);
+      background-color: var(--ok-soft);
+      color: var(--ok);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .status-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--ok);
+    }
+
+    .doc-title {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 6vw, 38px);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      overflow-wrap: break-word;
+    }
+
+    .doc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .summary-item {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-inner);
+      padding: 16px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .summary-item strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .summary-item span {
+      display: block;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .doc-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 28px 28px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .doc-section + .doc-section {
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .doc-section h2 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .doc-section p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 15.5px;
+    }
+
+    .doc-section p + p,
+    .doc-section p + ul,
+    .doc-section ul + p {
+      margin-top: 12px;
+    }
+
+    .doc-section strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .doc-section ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      color: var(--text-secondary);
+      font-size: 15.5px;
+    }
+
+    .doc-section li + li {
+      margin-top: 8px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background-color: var(--surface-elevated);
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .english-card {
+      margin-top: 24px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 24px 28px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .english-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 14px;
+      margin-bottom: 14px;
+    }
+
+    .english-head h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .english-head span {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .english-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      line-height: 1.58;
+    }
+
+    .english-list li + li {
+      margin-top: 10px;
+    }
+
+    .english-list strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 24px;
+    }
+
+    .footer-copy {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 16px;
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 640px) {
+      main {
+        padding: 28px 0 48px;
+      }
+
+      .doc-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+
+      .doc-meta .dot {
+        display: none;
+      }
+
+      .summary-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .doc-card,
+      .english-card {
+        padding: 20px 18px;
+      }
+
+      .nav a {
+        padding: 0 9px;
+        font-size: 13.5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .nav a {
+        transition: none;
+      }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .topbar {
+        background-color: var(--bg);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+    }
+
+    @media (prefers-contrast: more) {
+      :root {
+        --border: #B8C1D1;
+        --text-secondary: #384050;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --border: #4A546B;
+          --text-secondary: #C5CDD9;
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="app-icon.png" alt="Накатом" width="28" height="28">
+        <span>Накатом</span>
+      </a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="index.html">Главная</a>
+        <a href="index.html#support">Поддержка</a>
+        <a href="#english-summary">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="doc-header">
+      <div class="status-pill">
+        <span class="status-pill-dot" aria-hidden="true"></span>
+        <span>App Store: Данные не собираются</span>
+      </div>
+      <h1 class="doc-title">Политика конфиденциальности</h1>
+      <div class="doc-meta">
+        <span>Приложение Накатом для iOS</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>Дата обновления: 21&nbsp;декабря 2026</span>
+      </div>
+    </div>
+
+    <div class="summary-strip" aria-label="Кратко о конфиденциальности">
+      <div class="summary-item">
+        <strong>0 трекеров и рекламы</strong>
+        <span>В приложении нет сторонних аналитических, рекламных и трекинговых SDK.</span>
+      </div>
+      <div class="summary-item">
+        <strong>Без регистрации</strong>
+        <span>Не нужны аккаунт, телефон или почта. Все работает сразу на устройстве.</span>
+      </div>
+      <div class="summary-item">
+        <strong>Личное хранение</strong>
+        <span>Записи хранятся на вашем iPhone и, по желанию, в вашем приватном iCloud.</span>
+      </div>
+    </div>
+
+    <article class="doc-card">
+      <section class="doc-section">
+        <h2>1. Общие положения</h2>
+        <p>
+          Эта политика конфиденциальности описывает, как мобильное приложение Накатом для iOS обращается с данными пользователей.
+          Дата последнего обновления: 21&nbsp;декабря 2026 года.
+        </p>
+        <p>
+          Накатом создано как локальное приложение: оно работает на вашем iPhone без обязательного подключения к интернету и без передачи личных записей на серверы разработчика.
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <h2>2. Какие данные собираются</h2>
+        <p>
+          <strong>Мы не собираем, не храним на своих серверах и не передаем третьим лицам никакие персональные или технические данные пользователей.</strong>
+        </p>
+        <ul>
+          <li>Регистрация, вход в учетную запись, ввод имени, телефона или почты в приложении не требуются.</li>
+          <li>В приложении отсутствуют сторонние аналитические, рекламные, маркетинговые и трекинговые SDK.</li>
+          <li>В манифесте конфиденциальности приложения (<code>PrivacyInfo.xcprivacy</code>) зафиксированы отсутствие трекинга (<code>NSPrivacyTracking = false</code>) и пустой список собираемых данных (<code>NSPrivacyCollectedDataTypes = []</code>), что соответствует карточке App Store "Данные не собираются".</li>
+          <li>Системные механизмы iOS (<code>UserDefaults</code> и метки времени локальных файлов) используются только локально на устройстве для сохранения настроек оформления, флага синхронизации и работы с файлами резервных копий.</li>
+        </ul>
+      </section>
+
+      <section class="doc-section">
+        <h2>3. Где хранятся ваши записи</h2>
+        <p>
+          Все автомобили, записи о заправках и расходах, пробег, категории, правила ТО, журнал выполненных работ, заметки, номера полисов и прикрепленные фото хранятся локально на вашем iPhone в системной базе SwiftData.
+        </p>
+        <p>
+          Если вы пользуетесь Накатом Pro и включили синхронизацию iCloud в Настройках приложения, ваши данные и фото чеков синхронизируются между вашими устройствами через ваш личный приватный контейнер iCloud (Apple CloudKit).
+          Доступ к этому контейнеру есть только у вашего аккаунта Apple ID. Разработчик не имеет технической возможности просматривать, читать, копировать или восстанавливать содержимое вашего iCloud.
+        </p>
+        <p>
+          Экспорт в CSV, локальная резервная копия (JSON) и PDF-отчет "История для продажи" формируются прямо на iPhone и отправляются только туда, куда вы сами их передадите через стандартное системное меню "Поделиться".
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <h2>4. Доступ к камере, фото и уведомлениям</h2>
+        <ul>
+          <li>
+            <strong>Камера:</strong> используется локально на устройстве для офлайн-распознавания QR-кода российского чека ФНС, а также для съемки фото чеков, заказ-нарядов и автомобиля.
+            При сканировании QR-кода приложение считывает сумму, дату и фискальные реквизиты прямо из кода на iPhone без обращения к внешним серверам.
+          </li>
+          <li>
+            <strong>Фотографии:</strong> при добавлении фото из галереи используется системный выбор фото iOS. Приложение получает только те снимки, которые вы выбрали сами.
+            Фотографии хранятся локально на вашем iPhone и в вашем личном контейнере iCloud (если включена синхронизация).
+          </li>
+          <li>
+            <strong>Уведомления:</strong> напоминания о плановом ТО, замене расходников и окончании полисов ОСАГО и КАСКО планируются и отправляются локально на устройстве средствами iOS без удаленных push-серверов.
+          </li>
+        </ul>
+      </section>
+
+      <section class="doc-section">
+        <h2>5. Покупки и подписки</h2>
+        <p>
+          Все подписки и разовые покупки Накатом Pro обрабатываются исключительно компанией Apple через App Store и системный фреймворк StoreKit&nbsp;2.
+        </p>
+        <p>
+          Платежные данные, реквизиты банковских карт и история оплат вашего Apple ID разработчику недоступны.
+          Управление подпиской, отмена автопродления и запросы на возврат средств выполняются через настройки Apple ID и поддержку Apple.
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <h2>6. Экспорт и удаление данных</h2>
+        <p>
+          Вы можете в любой момент выгрузить все записи в CSV или сохранить полную локальную резервную копию (JSON) в разделе Настройки приложения.
+        </p>
+        <p>
+          Чтобы полностью удалить данные с устройства, откройте Настройки приложения, перейдите в раздел "О приложении", нажмите "Удалить все данные" и подтвердите действие.
+          Вы также можете удалить приложение с iPhone или удалить его данные из хранилища iCloud в системных Настройках Apple ID.
+        </p>
+      </section>
+
+      <section class="doc-section">
+        <h2>7. Контакты</h2>
+        <p>
+          По вопросам конфиденциальности и работы приложения вы можете связаться с разработчиком напрямую:
+        </p>
+        <ul>
+          <li>Электронная почта: <a href="mailto:nakatom.app@gmail.com">nakatom.app@gmail.com</a></li>
+          <li>Telegram: <a href="https://t.me/nakatom_app" target="_blank" rel="noopener noreferrer">@nakatom_app</a></li>
+        </ul>
+        <p>
+          Если вы пишете в поддержку по почте или в Telegram, вы сами выбираете, какую информацию включить в обращение.
+          Эти сведения используются только для ответа на ваш запрос и не передаются третьим лицам.
+          При обновлении политики новая версия публикуется на этой странице с новой датой обновления.
+        </p>
+      </section>
+    </article>
+
+    <section id="english-summary" class="english-card" lang="en" aria-labelledby="english-summary-heading">
+      <div class="english-head">
+        <h2 id="english-summary-heading">English Summary (for App Store Review)</h2>
+        <span>Nakatom (Накатом) for iOS, updated December 21, 2026</span>
+      </div>
+      <ol class="english-list">
+        <li>
+          <strong>No Data Collected:</strong> We do not collect, store on developer servers, sell, or share any personal or usage data.
+          No account or registration is required, and the app includes zero third-party analytics, advertising, or tracking SDKs
+          (matching <code>PrivacyInfo.xcprivacy</code>: <code>NSPrivacyTracking = false</code>, <code>NSPrivacyCollectedDataTypes = []</code>).
+        </li>
+        <li>
+          <strong>Local and Private iCloud Storage:</strong> All vehicle records, expenses, mileage, maintenance rules, and photos are stored locally on the user's iPhone using SwiftData.
+          Optional iCloud sync (Nakatom Pro) stores data solely in the user's private Apple CloudKit container, to which the developer has no access.
+        </li>
+        <li>
+          <strong>Camera, Photos, and Local Notifications:</strong> Camera access is used strictly on-device for offline Russian FNS receipt QR-code scanning and taking photos of receipts or vehicles.
+          Selected photos remain on-device (and in the user's private iCloud if sync is enabled). Reminders are scheduled locally on iOS with no remote push servers.
+        </li>
+        <li>
+          <strong>In-App Purchases and Subscriptions:</strong> All Nakatom Pro subscriptions and lifetime purchases are processed exclusively by Apple via StoreKit&nbsp;2.
+          The developer never has access to billing or payment credentials.
+        </li>
+        <li>
+          <strong>Export and Deletion:</strong> Users can export their records to CSV or a local JSON backup at any time, or permanently erase all local data in Settings (Delete All Data).
+        </li>
+        <li>
+          <strong>Contact:</strong> For privacy or support inquiries, reach the developer at
+          <a href="mailto:nakatom.app@gmail.com">nakatom.app@gmail.com</a>
+          or Telegram
+          <a href="https://t.me/nakatom_app" target="_blank" rel="noopener noreferrer">@nakatom_app</a>.
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        <span>&copy; 2026 Накатом</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>Политика конфиденциальности</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Главная и поддержка</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Условия использования (Apple EULA)</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
