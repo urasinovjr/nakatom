@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0F1115" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C0E12" media="(prefers-color-scheme: dark)">
   <title>Политика конфиденциальности - Накатом</title>
   <meta name="description" content="Политика конфиденциальности iOS-приложения Накатом. Мы не собираем, не храним на своих серверах и не передаем третьим лицам персональные данные.">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/app-icon-192.png">
@@ -19,26 +19,18 @@
   <a class="skip-link" href="#main">Перейти к содержимому</a>
 
   <header class="topbar">
-    <div class="container container-narrow topbar-inner">
+    <div class="container container-legal topbar-inner">
       <a class="brand" href="index.html">
-        <img class="brand-icon" src="assets/app-icon.webp" alt="Накатом" width="28" height="28">
+        <img class="brand-icon" src="assets/app-icon.webp" alt="Накатом" width="26" height="26">
         <span>Накатом</span>
       </a>
 
-      <div class="topbar-right">
-        <nav class="desktop-nav" aria-label="Основная навигация">
-          <a href="index.html">Главная</a>
-          <a href="index.html#support">Поддержка</a>
-          <a href="privacy.html" aria-current="page">Конфиденциальность</a>
-          <a href="#english-summary">English</a>
-        </nav>
-
-        <div class="theme-switch" role="group" aria-label="Выбор темы оформления">
-          <button type="button" class="theme-btn" data-theme-choice="auto" aria-pressed="true">Авто</button>
-          <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false">Светлая</button>
-          <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">Темная</button>
-        </div>
-      </div>
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="index.html#support">Поддержка</a>
+        <a href="privacy.html" aria-current="page">Конфиденциальность</a>
+        <a href="#english-summary">English</a>
+      </nav>
 
       <details class="mobile-menu">
         <summary>Меню</summary>
@@ -49,118 +41,60 @@
             <a href="privacy.html" aria-current="page">Конфиденциальность</a>
             <a href="#english-summary">English Summary</a>
           </nav>
-          <div class="mobile-menu-theme">
-            <span>Тема</span>
-            <div class="theme-switch" role="group" aria-label="Выбор темы оформления">
-              <button type="button" class="theme-btn" data-theme-choice="auto" aria-pressed="true">Авто</button>
-              <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false">Светлая</button>
-              <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">Темная</button>
-            </div>
-          </div>
         </div>
       </details>
     </div>
   </header>
 
-  <main id="main" class="container container-narrow">
-    <div class="doc-header">
-      <h1 class="doc-title">Политика конфиденциальности</h1>
-      <div class="doc-meta">
-        <span>Приложение Накатом для iOS</span>
-        <span class="sep" aria-hidden="true"></span>
-        <span>Карточка App Store: "Данные не собираются"</span>
-        <span class="sep" aria-hidden="true"></span>
-        <span>Обновлено 23 декабря 2026</span>
+  <main id="main" class="container container-legal legal-main">
+    <h1 class="legal-title">Политика конфиденциальности</h1>
+    <p class="legal-meta">
+      Приложение Накатом для iOS. Обновлено 23 декабря 2026 года.<br>
+      Карточка конфиденциальности App Store: "Данные не собираются".
+    </p>
+
+    <div class="privacy-pillars" aria-label="Кратко о конфиденциальности">
+      <div class="pillar">
+        <strong class="pillar-title">Без регистрации</strong>
+        <p>Имя, почта, номер телефона и учетная запись не требуются.</p>
+      </div>
+      <div class="pillar">
+        <strong class="pillar-title">Ваш iPhone и iCloud</strong>
+        <p>Записи хранятся локально в SwiftData и, по желанию, в вашем приватном CloudKit.</p>
+      </div>
+      <div class="pillar">
+        <strong class="pillar-title">0 трекеров</strong>
+        <p>Нет сторонней аналитики, рекламы и серверов разработчика.</p>
       </div>
     </div>
 
-    <nav class="doc-toc" aria-label="Разделы политики">
-      <a href="#sec-general">1. Общие положения</a>
-      <a href="#sec-collection">2. Сбор данных</a>
-      <a href="#sec-storage">3. Хранение</a>
-      <a href="#sec-permissions">4. Камера и фото</a>
-      <a href="#sec-purchases">5. Покупки</a>
-      <a href="#sec-deletion">6. Экспорт и удаление</a>
-      <a href="#sec-contacts">7. Контакты</a>
-      <a href="#english-summary">English</a>
+    <nav class="legal-toc" aria-label="Разделы политики">
+      <span class="legal-toc-title">Разделы документа</span>
+      <div class="legal-toc-links">
+        <a href="#sec-general">1. Общие положения</a>
+        <a href="#sec-collection">2. Сбор данных</a>
+        <a href="#sec-storage">3. Хранение</a>
+        <a href="#sec-permissions">4. Камера, фото и уведомления</a>
+        <a href="#sec-purchases">5. Покупки</a>
+        <a href="#sec-deletion">6. Экспорт и удаление</a>
+        <a href="#sec-contacts">7. Контакты</a>
+        <a href="#english-summary">English Summary</a>
+      </div>
     </nav>
 
-    <div class="arch-diagram-box" aria-label="Схема хранения и потоков данных в Накатом">
-      <svg class="arch-svg-desktop" viewBox="0 0 880 296" role="img" aria-label="Схема потоков данных Накатом: все записи хранятся на вашем iPhone в SwiftData, опционально синхронизируются с вашим личным Apple iCloud, выгружаются только через системное меню Поделиться, на серверы разработчика передается 0 байт">
-        <rect x="20" y="20" width="310" height="192" rx="16" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5"></rect>
-        <text x="42" y="54" fill="var(--text)" font-size="16" font-weight="700">Ваш iPhone (локально)</text>
-        <text x="42" y="84" fill="var(--text-secondary)" font-size="13">База SwiftData: авто, расходы, ТО, фото</text>
-        <text x="42" y="108" fill="var(--text-secondary)" font-size="13">Офлайн-парсер QR чеков ФНС</text>
-        <text x="42" y="132" fill="var(--text-secondary)" font-size="13">Локальные уведомления iOS</text>
-        <text x="42" y="184" fill="var(--ok)" font-size="13" font-weight="600">0 аналитических и рекламных SDK</text>
-
-        <line x1="330" y1="66" x2="538" y2="66" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 5"></line>
-        <polygon points="538,60 550,66 538,72" fill="var(--accent)"></polygon>
-        <polygon points="342,60 330,66 342,72" fill="var(--accent)"></polygon>
-        <text x="440" y="54" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="600">По желанию (Pro)</text>
-
-        <rect x="556" y="20" width="304" height="90" rx="16" fill="var(--bg)" stroke="var(--border)" stroke-width="1"></rect>
-        <text x="578" y="48" fill="var(--text)" font-size="15" font-weight="700">Ваш личный iCloud</text>
-        <text x="578" y="71" fill="var(--text-secondary)" font-size="13">Приватный контейнер Apple CloudKit.</text>
-        <text x="578" y="92" fill="var(--text-secondary)" font-size="13">Доступ только у вашего Apple ID.</text>
-
-        <line x1="330" y1="168" x2="538" y2="168" stroke="var(--border-strong)" stroke-width="2"></line>
-        <polygon points="538,162 550,168 538,174" fill="var(--border-strong)"></polygon>
-        <text x="440" y="156" text-anchor="middle" fill="var(--text-secondary)" font-size="12">По вашему нажатию</text>
-
-        <rect x="556" y="126" width="304" height="86" rx="16" fill="var(--bg)" stroke="var(--border)" stroke-width="1"></rect>
-        <text x="578" y="154" fill="var(--text)" font-size="15" font-weight="700">Системное Поделиться</text>
-        <text x="578" y="177" fill="var(--text-secondary)" font-size="13">CSV для Excel, копия JSON, PDF-отчет.</text>
-        <text x="578" y="197" fill="var(--text-secondary)" font-size="13">Куда отправить, решаете вы сами.</text>
-
-        <rect x="20" y="228" width="840" height="54" rx="12" fill="var(--danger-soft)" stroke="var(--danger)" stroke-width="1"></rect>
-        <text x="42" y="252" fill="var(--danger)" font-size="14" font-weight="700">Серверы разработчика и сторонние трекеры: 0 байт</text>
-        <text x="42" y="271" fill="var(--text-secondary)" font-size="12">PrivacyInfo.xcprivacy: NSPrivacyTracking = false, NSPrivacyCollectedDataTypes = []</text>
-      </svg>
-
-      <svg class="arch-svg-mobile" viewBox="0 0 340 436" role="img" aria-label="Схема потоков данных Накатом: все записи на вашем iPhone, опционально в вашем личном iCloud, экспорт только по нажатию, на серверы разработчика 0 байт">
-        <rect x="8" y="8" width="324" height="128" rx="14" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5"></rect>
-        <text x="24" y="34" fill="var(--text)" font-size="15" font-weight="700">Ваш iPhone (локально)</text>
-        <text x="24" y="56" fill="var(--text-secondary)" font-size="13">База SwiftData: авто, расходы, ТО, фото</text>
-        <text x="24" y="76" fill="var(--text-secondary)" font-size="13">Офлайн-парсер QR ФНС и уведомления</text>
-        <text x="24" y="102" fill="var(--ok)" font-size="13" font-weight="600">0 аналитических и рекламных SDK</text>
-
-        <line x1="170" y1="136" x2="170" y2="168" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"></line>
-        <polygon points="164,164 170,174 176,164" fill="var(--accent)"></polygon>
-        <text x="182" y="158" fill="var(--accent)" font-size="12" font-weight="600">По желанию (Pro)</text>
-
-        <rect x="8" y="176" width="324" height="78" rx="14" fill="var(--bg)" stroke="var(--border)" stroke-width="1"></rect>
-        <text x="24" y="202" fill="var(--text)" font-size="14" font-weight="700">Ваш личный iCloud (CloudKit)</text>
-        <text x="24" y="224" fill="var(--text-secondary)" font-size="13">Доступ только у вашего Apple ID.</text>
-        <text x="24" y="242" fill="var(--text-secondary)" font-size="13">Разработчик не видит ваши данные.</text>
-
-        <line x1="170" y1="254" x2="170" y2="282" stroke="var(--border-strong)" stroke-width="2"></line>
-        <polygon points="164,278 170,288 176,278" fill="var(--border-strong)"></polygon>
-        <text x="182" y="274" fill="var(--text-secondary)" font-size="12">По вашему нажатию</text>
-
-        <rect x="8" y="290" width="324" height="62" rx="14" fill="var(--bg)" stroke="var(--border)" stroke-width="1"></rect>
-        <text x="24" y="315" fill="var(--text)" font-size="14" font-weight="700">Экспорт через Поделиться</text>
-        <text x="24" y="336" fill="var(--text-secondary)" font-size="13">CSV для Excel, копия JSON, PDF-отчет.</text>
-
-        <rect x="8" y="368" width="324" height="60" rx="12" fill="var(--danger-soft)" stroke="var(--danger)" stroke-width="1"></rect>
-        <text x="24" y="393" fill="var(--danger)" font-size="14" font-weight="700">Серверы разработчика: 0 байт</text>
-        <text x="24" y="413" fill="var(--text-secondary)" font-size="12">NSPrivacyTracking = false, 0 типов данных</text>
-      </svg>
-    </div>
-
-    <article class="doc-card">
-      <section id="sec-general" class="doc-section">
+    <article>
+      <section id="sec-general" class="legal-section">
         <h2>1. Общие положения</h2>
         <p>
           Эта политика конфиденциальности объясняет, как мобильное приложение Накатом для iOS обращается с записями и файлами пользователей.
           Дата последнего обновления: 23 декабря 2026 года.
         </p>
         <p>
-          Накатом работает локально на вашем iPhone без обязательного доступа к интернету и без отправки личных записей на серверы разработчика.
+          Накатом работает локально на вашем iPhone без обязательного подключения к интернету и без отправки личных записей на серверы разработчика.
         </p>
       </section>
 
-      <section id="sec-collection" class="doc-section">
+      <section id="sec-collection" class="legal-section">
         <h2>2. Какие данные собираются</h2>
         <p>
           <strong>Мы не собираем, не храним на своих серверах и не передаем третьим лицам персональные или технические данные пользователей.</strong>
@@ -169,11 +103,11 @@
           <li>Регистрация, вход в учетную запись, имя, телефон или почта в приложении не требуются.</li>
           <li>В приложении нет сторонних аналитических, рекламных, маркетинговых и трекинговых SDK.</li>
           <li>В манифесте конфиденциальности (<code>PrivacyInfo.xcprivacy</code>) указаны отсутствие трекинга (<code>NSPrivacyTracking = false</code>) и пустой список собираемых данных (<code>NSPrivacyCollectedDataTypes = []</code>), что соответствует карточке App Store "Данные не собираются".</li>
-          <li>Системные механизмы iOS (<code>UserDefaults</code> и метки времени локальных файлов) используются только на самом устройстве для темы оформления, флага синхронизации и работы с файлами резервных копий.</li>
+          <li>Системные механизмы iOS (<code>UserDefaults</code> и метки времени локальных файлов) используются только на устройстве для темы оформления, флага синхронизации и работы с файлами резервных копий.</li>
         </ul>
       </section>
 
-      <section id="sec-storage" class="doc-section">
+      <section id="sec-storage" class="legal-section">
         <h2>3. Где хранятся ваши записи</h2>
         <p>
           Автомобили, заправки, расходы, пробег, категории, правила ТО, журнал выполненных работ, заметки, номера полисов и прикрепленные фото хранятся на вашем iPhone в локальной базе SwiftData.
@@ -187,7 +121,7 @@
         </p>
       </section>
 
-      <section id="sec-permissions" class="doc-section">
+      <section id="sec-permissions" class="legal-section">
         <h2>4. Доступ к камере, фото и уведомлениям</h2>
         <ul>
           <li>
@@ -206,7 +140,7 @@
         </ul>
       </section>
 
-      <section id="sec-purchases" class="doc-section">
+      <section id="sec-purchases" class="legal-section">
         <h2>5. Покупки и подписки</h2>
         <p>
           Подписки и разовые покупки Накатом Pro обрабатывает компания Apple через App Store и фреймворк StoreKit 2.
@@ -217,7 +151,7 @@
         </p>
       </section>
 
-      <section id="sec-deletion" class="doc-section">
+      <section id="sec-deletion" class="legal-section">
         <h2>6. Экспорт и удаление данных</h2>
         <p>
           Вы можете в любой момент выгрузить записи в CSV или сохранить полную локальную копию (JSON) в разделе Настройки.
@@ -230,7 +164,7 @@
         </p>
       </section>
 
-      <section id="sec-contacts" class="doc-section">
+      <section id="sec-contacts" class="legal-section">
         <h2>7. Контакты</h2>
         <p>
           По вопросам конфиденциальности и работы приложения напишите разработчику напрямую:
@@ -245,55 +179,55 @@
           Если политика изменится, новая версия появится на этой странице с обновленной датой.
         </p>
       </section>
-    </article>
 
-    <section id="english-summary" class="doc-card" lang="en" aria-labelledby="english-summary-heading">
-      <div class="english-head">
+      <section id="english-summary" class="legal-section" lang="en" aria-labelledby="english-summary-heading">
         <h2 id="english-summary-heading">English Summary</h2>
-        <span>Nakatom (Накатом) for iOS, updated December 23, 2026</span>
-      </div>
-      <ol class="english-list">
-        <li>
-          <strong>No Data Collected:</strong> We do not collect, store on developer servers, sell, or share any personal or usage data.
-          No account or registration is required, and the app includes zero third-party analytics, advertising, or tracking SDKs
-          (matching <code>PrivacyInfo.xcprivacy</code>: <code>NSPrivacyTracking = false</code>, <code>NSPrivacyCollectedDataTypes = []</code>).
-        </li>
-        <li>
-          <strong>Local and Private iCloud Storage:</strong> All vehicle records, expenses, mileage, maintenance rules, and photos are stored locally on the user's iPhone using SwiftData.
-          Optional iCloud sync (Nakatom Pro) stores data solely in the user's private Apple CloudKit container, to which the developer has no access.
-        </li>
-        <li>
-          <strong>Camera, Photos, and Local Notifications:</strong> Camera access is used strictly on-device for offline Russian FNS receipt QR-code scanning and taking photos of receipts or vehicles.
-          Photos chosen from the library remain on-device (and in the user's private iCloud if sync is enabled). Add-only Photo Library permission (<code>NSPhotoLibraryAddUsageDescription</code>) is used only when the user explicitly saves a receipt or work-order image to Photos. Reminders are scheduled locally on iOS with no remote push servers.
-        </li>
-        <li>
-          <strong>In-App Purchases and Subscriptions:</strong> All Nakatom Pro subscriptions and lifetime purchases are processed exclusively by Apple via StoreKit 2.
-          The developer never has access to billing or payment credentials.
-        </li>
-        <li>
-          <strong>Export and Deletion:</strong> Users can export their records to CSV or a local JSON backup at any time, or permanently erase all data in Settings (Delete All Data).
-          When iCloud sync is enabled, Delete All Data also deletes synced records and photos from the user's private iCloud container across synced devices.
-        </li>
-        <li>
-          <strong>Contact:</strong> For privacy or support inquiries, reach the developer at
-          <a class="prose-link" href="mailto:nakatom.app@gmail.com">nakatom.app@gmail.com</a>
-          or Telegram
-          <a class="prose-link" href="https://t.me/nakatom_app" target="_blank" rel="noopener noreferrer">@nakatom_app<span class="sr-only"> (opens in a new tab)</span></a>.
-        </li>
-      </ol>
-    </section>
+        <span class="legal-en-meta">Nakatom (Накатом) for iOS, updated December 23, 2026</span>
+        <ol>
+          <li>
+            <strong>No Data Collected:</strong> We do not collect, store on developer servers, sell, or share any personal or usage data.
+            No account or registration is required, and the app includes zero third-party analytics, advertising, or tracking SDKs
+            (matching <code>PrivacyInfo.xcprivacy</code>: <code>NSPrivacyTracking = false</code>, <code>NSPrivacyCollectedDataTypes = []</code>).
+          </li>
+          <li>
+            <strong>Local and Private iCloud Storage:</strong> All vehicle records, expenses, mileage, maintenance rules, and photos are stored locally on the user's iPhone using SwiftData.
+            Optional iCloud sync (Nakatom Pro) stores data solely in the user's private Apple CloudKit container, to which the developer has no access.
+          </li>
+          <li>
+            <strong>Camera, Photos, and Local Notifications:</strong> Camera access is used strictly on-device for offline Russian FNS receipt QR-code scanning and taking photos of receipts or vehicles.
+            Photos chosen from the library remain on-device (and in the user's private iCloud if sync is enabled). Add-only Photo Library permission (<code>NSPhotoLibraryAddUsageDescription</code>) is used only when the user explicitly saves a receipt or work-order image to Photos. Reminders are scheduled locally on iOS with no remote push servers.
+          </li>
+          <li>
+            <strong>In-App Purchases and Subscriptions:</strong> All Nakatom Pro subscriptions and lifetime purchases are processed exclusively by Apple via StoreKit 2.
+            The developer never has access to billing or payment credentials.
+          </li>
+          <li>
+            <strong>Export and Deletion:</strong> Users can export their records to CSV or a local JSON backup at any time, or permanently erase all data in Settings (Delete All Data).
+            When iCloud sync is enabled, Delete All Data also deletes synced records and photos from the user's private iCloud container across synced devices.
+          </li>
+          <li>
+            <strong>Contact:</strong> For privacy or support inquiries, reach the developer at
+            <a class="prose-link" href="mailto:nakatom.app@gmail.com">nakatom.app@gmail.com</a>
+            or Telegram
+            <a class="prose-link" href="https://t.me/nakatom_app" target="_blank" rel="noopener noreferrer">@nakatom_app<span class="sr-only"> (opens in a new tab)</span></a>.
+          </li>
+        </ol>
+      </section>
+    </article>
   </main>
 
   <footer class="footer">
-    <div class="container container-narrow footer-inner">
-      <div class="footer-copy">
+    <div class="container container-legal footer-inner">
+      <div class="footer-left">
         <span>&copy; 2026 Накатом</span>
-        <span class="sep" aria-hidden="true"></span>
-        <span>Политика конфиденциальности</span>
-      </div>
-      <div class="footer-links">
         <a href="index.html">Главная и поддержка</a>
         <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Условия использования (Apple EULA)<span class="sr-only"> (откроется в новой вкладке)</span></a>
+      </div>
+
+      <div class="theme-switch" role="group" aria-label="Выбор темы оформления">
+        <button type="button" class="theme-btn" data-theme-choice="auto" aria-pressed="true">Авто</button>
+        <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false">Светлая</button>
+        <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">Темная</button>
       </div>
     </div>
   </footer>
