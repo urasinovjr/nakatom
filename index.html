@@ -6,1063 +6,688 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0F1115" media="(prefers-color-scheme: dark)">
-  <title>Накатом: учет расходов на авто, ТО и расход топлива для iOS</title>
-  <meta name="description" content="iOS-приложение для учета расходов на автомобиль, расчета реальной стоимости владения, расхода топлива, напоминаний о ТО и создания PDF-отчета для продажи машины. Без регистрации и рекламы.">
-  <link rel="icon" type="image/png" href="app-icon.png">
-  <link rel="apple-touch-icon" href="app-icon.png">
-  <style>
-    :root {
-      --bg: #F5F6F8;
-      --surface: #FFFFFF;
-      --surface-elevated: #ECEFF3;
-      --border: #E1E5EC;
-      --text: #12151C;
-      --text-secondary: #555E6F;
-      --accent: #1E5EFF;
-      --accent-hover: #154CE0;
-      --accent-soft: #EBF1FF;
-      --ok: #17804B;
-      --ok-soft: #E7F5EE;
-      --glass-bg: rgba(245, 246, 248, 0.78);
-      --glass-border: rgba(18, 21, 28, 0.08);
-      --card-shadow: 0 1px 2px rgba(18, 21, 28, 0.04), 0 8px 24px rgba(18, 21, 28, 0.035);
-      --icon-shadow: 0 12px 28px rgba(30, 94, 255, 0.24), 0 2px 6px rgba(18, 21, 28, 0.10);
-      --radius-card: 22px;
-      --radius-inner: 16px;
-      --radius-control: 13px;
-      --radius-pill: 999px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0F1115;
-        --surface: #181B22;
-        --surface-elevated: #232833;
-        --border: #2B313F;
-        --text: #F3F5F8;
-        --text-secondary: #9CA5B7;
-        --accent: #4C82FF;
-        --accent-hover: #6B99FF;
-        --accent-soft: #1A2744;
-        --ok: #34C77B;
-        --ok-soft: rgba(52, 199, 123, 0.14);
-        --glass-bg: rgba(15, 17, 21, 0.78);
-        --glass-border: rgba(243, 245, 248, 0.09);
-        --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 28px rgba(0, 0, 0, 0.22);
-        --icon-shadow: 0 14px 32px rgba(0, 0, 0, 0.50), 0 0 0 1px rgba(255, 255, 255, 0.08);
-      }
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      margin: 0;
-      font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.55;
-      color: var(--text);
-      background-color: var(--bg);
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      text-rendering: optimizeLegibility;
-      font-variant-numeric: tabular-nums;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    a:hover {
-      color: var(--accent-hover);
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 940px;
-      margin: 0 auto;
-      padding-left: max(20px, env(safe-area-inset-left));
-      padding-right: max(20px, env(safe-area-inset-right));
-    }
-
-    .dot {
-      display: inline-block;
-      width: 3px;
-      height: 3px;
-      border-radius: 50%;
-      background-color: var(--text-secondary);
-      opacity: 0.6;
-      flex-shrink: 0;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background-color: var(--glass-bg);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      backdrop-filter: blur(20px) saturate(180%);
-      border-bottom: 1px solid var(--glass-border);
-    }
-
-    .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-height: 56px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--text);
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      min-height: 44px;
-      flex-shrink: 0;
-    }
-
-    .brand:hover {
-      color: var(--text);
-    }
-
-    .brand-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 22.37%;
-      display: block;
-      box-shadow: 0 1px 3px rgba(18, 21, 28, 0.16);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      min-width: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .nav::-webkit-scrollbar {
-      display: none;
-    }
-
-    .nav a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 0 12px;
-      border-radius: var(--radius-pill);
-      color: var(--text-secondary);
-      font-size: 14px;
-      font-weight: 500;
-      white-space: nowrap;
-      transition: color 150ms ease, background-color 150ms ease;
-    }
-
-    .nav a:hover {
-      color: var(--text);
-      background-color: var(--surface-elevated);
-    }
-
-    main {
-      padding-bottom: 64px;
-    }
-
-    .hero {
-      padding: 56px 0 40px;
-      text-align: center;
-    }
-
-    .hero-icon-wrap {
-      display: inline-flex;
-      margin-bottom: 22px;
-    }
-
-    .hero-icon {
-      width: 96px;
-      height: 96px;
-      border-radius: 22.37%;
-      display: block;
-      box-shadow: var(--icon-shadow);
-    }
-
-    .hero-meta {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 7px 14px;
-      margin-bottom: 18px;
-      border-radius: var(--radius-pill);
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      font-size: 13px;
-      font-weight: 500;
-    }
-
-    .hero-title {
-      margin: 0 0 14px;
-      font-size: clamp(34px, 6vw, 52px);
-      font-weight: 700;
-      line-height: 1.06;
-      letter-spacing: -0.03em;
-      font-optical-sizing: auto;
-    }
-
-    .hero-subtitle {
-      margin: 0 auto 28px;
-      max-width: 640px;
-      font-size: clamp(17px, 2.3vw, 20px);
-      line-height: 1.5;
-      color: var(--text-secondary);
-      font-weight: 400;
-      letter-spacing: -0.008em;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 46px;
-      padding: 0 20px;
-      border-radius: var(--radius-control);
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      transition: transform 120ms ease-out, background-color 150ms ease, border-color 150ms ease, color 150ms ease;
-    }
-
-    .btn:active {
-      transform: scale(0.975);
-    }
-
-    .btn-primary {
-      background-color: var(--accent);
-      color: #FFFFFF;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-      color: #FFFFFF;
-    }
-
-    .btn-secondary {
-      background-color: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      background-color: var(--surface-elevated);
-      color: var(--text);
-    }
-
-    .section {
-      padding-top: 36px;
-      scroll-margin-top: 72px;
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px 16px;
-      margin-bottom: 18px;
-    }
-
-    .section-title {
-      margin: 0;
-      font-size: clamp(24px, 3.2vw, 28px);
-      font-weight: 700;
-      line-height: 1.18;
-      letter-spacing: -0.02em;
-    }
-
-    .section-tag {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-
-    .section-lead {
-      margin: 0 0 22px;
-      max-width: 660px;
-      color: var(--text-secondary);
-      font-size: 16px;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      padding: 20px;
-      box-shadow: var(--card-shadow);
-    }
-
-    .feature-card {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .feature-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .feature-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background-color: var(--accent-soft);
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .feature-icon svg {
-      width: 20px;
-      height: 20px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.005em;
-      background-color: var(--surface-elevated);
-      color: var(--text-secondary);
-    }
-
-    .badge-accent {
-      background-color: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .badge-ok {
-      background-color: var(--ok-soft);
-      color: var(--ok);
-    }
-
-    .feature-card h3 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 600;
-      line-height: 1.3;
-      letter-spacing: -0.012em;
-    }
-
-    .feature-card p {
-      margin: 0;
-      font-size: 14.5px;
-      line-height: 1.52;
-      color: var(--text-secondary);
-    }
-
-    .tiers-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 14px;
-    }
-
-    .tier-card h3 {
-      margin: 0 0 12px;
-      font-size: 17px;
-      font-weight: 600;
-      letter-spacing: -0.012em;
-    }
-
-    .tier-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .tier-list li {
-      position: relative;
-      padding-left: 20px;
-      font-size: 14.5px;
-      line-height: 1.48;
-      color: var(--text-secondary);
-    }
-
-    .tier-list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 8px;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--accent);
-    }
-
-    .tier-free .tier-list li::before {
-      background-color: var(--ok);
-    }
-
-    .tier-note {
-      margin: 14px 4px 0;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-    }
-
-    .support-card {
-      padding: 24px;
-    }
-
-    .support-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .contact-tile {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      min-height: 68px;
-      padding: 14px 16px;
-      border-radius: var(--radius-inner);
-      background-color: var(--surface-elevated);
-      border: 1px solid transparent;
-      color: var(--text);
-      transition: border-color 150ms ease, background-color 150ms ease, transform 120ms ease-out;
-    }
-
-    .contact-tile:hover {
-      border-color: var(--accent);
-      color: var(--text);
-    }
-
-    .contact-tile:active {
-      transform: scale(0.985);
-    }
-
-    .contact-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .contact-label {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-
-    .contact-value {
-      font-size: 15.5px;
-      font-weight: 600;
-      color: var(--text);
-      overflow-wrap: anywhere;
-    }
-
-    .contact-arrow {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background-color: var(--surface);
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .contact-arrow svg {
-      width: 16px;
-      height: 16px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .support-tip {
-      margin: 16px 0 0;
-      font-size: 14px;
-      color: var(--text-secondary);
-    }
-
-    .review-note {
-      margin-top: 18px;
-      padding: 16px 18px;
-      border-radius: var(--radius-inner);
-      background-color: var(--bg);
-      border: 1px solid var(--border);
-    }
-
-    .review-note-title {
-      margin: 0 0 6px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-      letter-spacing: 0.005em;
-    }
-
-    .review-note p {
-      margin: 0;
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: var(--text-secondary);
-    }
-
-    .faq-list {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      box-shadow: var(--card-shadow);
-      overflow: hidden;
-    }
-
-    .faq-item + .faq-item {
-      border-top: 1px solid var(--border);
-    }
-
-    .faq-item summary {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 58px;
-      padding: 16px 20px;
-      cursor: pointer;
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 1.35;
-      color: var(--text);
-      transition: background-color 150ms ease;
-    }
-
-    .faq-item summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .faq-item summary:hover {
-      background-color: var(--surface-elevated);
-    }
-
-    .faq-chevron {
-      width: 20px;
-      height: 20px;
-      color: var(--text-secondary);
-      flex-shrink: 0;
-      transition: transform 200ms ease;
-    }
-
-    .faq-item[open] .faq-chevron {
-      transform: rotate(180deg);
-      color: var(--accent);
-    }
-
-    .faq-body {
-      padding: 0 20px 20px;
-      font-size: 15px;
-      line-height: 1.58;
-      color: var(--text-secondary);
-    }
-
-    .faq-body p {
-      margin: 0;
-    }
-
-    .faq-body p + p {
-      margin-top: 10px;
-    }
-
-    .faq-body strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0 40px;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px 24px;
-    }
-
-    .footer-copy {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 4px 16px;
-    }
-
-    .footer-links a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      transition: color 150ms ease;
-    }
-
-    .footer-links a:hover {
-      color: var(--accent);
-    }
-
-    @media (max-width: 820px) {
-      .features-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 640px) {
-      .hero {
-        padding: 36px 0 28px;
-      }
-
-      .hero-icon {
-        width: 84px;
-        height: 84px;
-      }
-
-      .features-grid,
-      .tiers-grid,
-      .support-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-actions {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .btn {
-        width: 100%;
-      }
-
-      .support-card {
-        padding: 18px;
-      }
-
-      .hero-meta {
-        border-radius: 14px;
-        flex-direction: column;
-        gap: 4px;
-        padding: 10px 16px;
-      }
-
-      .hero-meta .dot {
-        display: none;
-      }
-
-      .nav .nav-hide-mobile {
-        display: none;
-      }
-
-      .nav a {
-        padding: 0 10px;
-        font-size: 13.5px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      .btn,
-      .contact-tile,
-      .faq-chevron,
-      .nav a {
-        transition: none;
-      }
-
-      .btn:active,
-      .contact-tile:active {
-        transform: none;
-      }
-    }
-
-    @media (prefers-reduced-transparency: reduce) {
-      .topbar {
-        background-color: var(--bg);
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-      }
-    }
-
-    @media (prefers-contrast: more) {
-      :root {
-        --border: #B8C1D1;
-        --text-secondary: #384050;
-      }
-
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --border: #4A546B;
-          --text-secondary: #C5CDD9;
-        }
-      }
-    }
-  </style>
+  <title>Накатом - учет расходов на авто, ТО и расход топлива для iPhone</title>
+  <meta name="description" content="iOS-приложение Накатом для учета расходов на автомобиль: 3 уровня стоимости владения, офлайн-сканер QR ФНС, средний расход топлива, напоминания о ТО и ОСАГО, PDF-отчет для продажи. Без регистрации и рекламы.">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/app-icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <script>
+    (function(){try{var u=new URLSearchParams(location.search).get("theme");var t=u==="light"||u==="dark"?u:localStorage.getItem("nakatom-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="#">
-        <img class="brand-icon" src="app-icon.png" alt="Накатом" width="28" height="28">
+      <a class="brand" href="index.html" aria-current="page">
+        <img class="brand-icon" src="assets/app-icon.webp" alt="Накатом" width="28" height="28">
         <span>Накатом</span>
       </a>
-      <nav class="nav" aria-label="Навигация по странице">
-        <a class="nav-hide-mobile" href="#features">Возможности</a>
-        <a href="#support">Поддержка</a>
-        <a class="nav-hide-mobile" href="#faq">Вопросы</a>
-        <a href="privacy.html">Конфиденциальность</a>
-      </nav>
+
+      <div class="topbar-right">
+        <nav class="desktop-nav" aria-label="Основная навигация">
+          <a href="#showcase">Экраны</a>
+          <a href="#tco">Формула</a>
+          <a href="#garage">Гараж</a>
+          <a href="#plans">Тарифы</a>
+          <a href="#support">Поддержка</a>
+          <a href="privacy.html">Конфиденциальность</a>
+        </nav>
+
+        <div class="theme-switch" role="group" aria-label="Выбор темы оформления">
+          <button type="button" class="theme-btn" data-theme-choice="auto" aria-pressed="true">Авто</button>
+          <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false">Светлая</button>
+          <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">Темная</button>
+        </div>
+      </div>
+
+      <details class="mobile-menu">
+        <summary>Меню</summary>
+        <div class="mobile-menu-panel">
+          <nav class="mobile-menu-links" aria-label="Мобильная навигация">
+            <a href="index.html" aria-current="page">Главная</a>
+            <a href="#showcase">Экраны приложения</a>
+            <a href="#tco">Стоимость владения</a>
+            <a href="#qr-flow">Чек по QR ФНС</a>
+            <a href="#garage">3D-гараж и каталог</a>
+            <a href="#maintenance">ТО и PDF-отчет</a>
+            <a href="#plans">Бесплатно и Pro</a>
+            <a href="#support">Поддержка</a>
+            <a href="privacy.html">Политика конфиденциальности</a>
+          </nav>
+          <div class="mobile-menu-theme">
+            <span>Тема</span>
+            <div class="theme-switch" role="group" aria-label="Выбор темы оформления">
+              <button type="button" class="theme-btn" data-theme-choice="auto" aria-pressed="true">Авто</button>
+              <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false">Светлая</button>
+              <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">Темная</button>
+            </div>
+          </div>
+        </div>
+      </details>
     </div>
   </header>
 
-  <main class="container">
+  <main id="main" class="container">
     <section class="hero" aria-labelledby="hero-heading">
-      <div class="hero-icon-wrap">
-        <img class="hero-icon" src="app-icon.png" alt="Иконка приложения Накатом" width="96" height="96">
-      </div>
       <div>
-        <div class="hero-meta">
-          <span>iOS&nbsp;17 и выше</span>
-          <span class="dot" aria-hidden="true"></span>
-          <span>Без регистрации и рекламы</span>
-          <span class="dot" aria-hidden="true"></span>
+        <div class="hero-brand-line">
+          <img class="hero-icon" src="assets/app-icon.webp" alt="Иконка приложения Накатом" width="60" height="60">
+          <span class="hero-kicker">Накатом для iPhone, iOS 17 и выше</span>
+        </div>
+
+        <h1 id="hero-heading" class="hero-title">Сколько на самом деле стоит ваш автомобиль</h1>
+        <p class="hero-lead">
+          Локальный учет расходов на iPhone без регистрации и рекламы. Считает цену километра,
+          расход топлива по полному баку, напоминает о ТО и ОСАГО и собирает PDF-историю для покупателя.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#showcase">Как устроен Накатом</a>
+          <a class="btn btn-secondary" href="#support">Поддержка</a>
+        </div>
+
+        <div class="hero-facts" aria-label="Ключевые свойства">
+          <span>Работает офлайн</span>
+          <span class="sep" aria-hidden="true"></span>
+          <span>0 трекеров</span>
+          <span class="sep" aria-hidden="true"></span>
           <span>Данные не собираются</span>
         </div>
       </div>
-      <h1 id="hero-heading" class="hero-title">Накатом</h1>
-      <p class="hero-subtitle">
-        Реальная стоимость владения автомобилем на iPhone: сколько машина обходится в месяц,
-        сколько стоит километр пути и когда пора на следующее ТО.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#support">Связаться с поддержкой</a>
-        <a class="btn btn-secondary" href="privacy.html">Политика конфиденциальности</a>
+
+      <div class="hero-visual">
+        <img class="hero-screen" src="assets/screens/01_overview.webp" alt="Экран Обзор в темной теме Накатом: цена километра 17,4 рубля и расход 9,4 литра" width="560" height="1213" fetchpriority="high">
+        <img class="hero-screen hero-screen-offset" src="assets/screens/04_maintenance.webp" alt="Экран ТО в светлой теме Накатом: замена масла, прогноз даты и срок ОСАГО" width="560" height="1213">
       </div>
     </section>
 
-    <section id="features" class="section" aria-labelledby="features-heading">
-      <div class="section-head">
-        <h2 id="features-heading" class="section-title">Возможности версии 1.0</h2>
-        <span class="section-tag">Работает офлайн на iPhone</span>
+    <section id="showcase" class="section" aria-labelledby="showcase-heading">
+      <div class="section-header">
+        <h2 id="showcase-heading" class="section-title">Шесть экранов приложения</h2>
+        <span class="section-meta">Светлая и темная темы iOS</span>
       </div>
       <p class="section-lead">
-        Все записи хранятся на вашем устройстве. Приложение открывается сразу после установки без учетной записи.
+        Посмотрите основные разделы Накатом от ежедневных заправок до отчета при продаже машины.
       </p>
 
-      <div class="features-grid">
-        <article class="card feature-card">
-          <div class="feature-top">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-                <path d="M14 14h3v3h-3z"></path>
-                <path d="M17 17h4v4h-4"></path>
-                <path d="M21 14v1"></path>
-                <path d="M14 20v1"></path>
-              </svg>
-            </div>
-            <span class="badge badge-ok">Офлайн</span>
-          </div>
-          <h3>Чек по QR ФНС за 5&nbsp;секунд</h3>
-          <p>
-            Наведите камеру на квадратный QR-код российского чека, и сумма с датой подставятся без интернета.
-            Есть фонарик для вечерних заправок и проверка повторных чеков.
-          </p>
-        </article>
-
-        <article class="card feature-card">
-          <div class="feature-top">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M4 19h16"></path>
-                <path d="M6 16v-4"></path>
-                <path d="M12 16V8"></path>
-                <path d="M18 16v-7"></path>
-              </svg>
-            </div>
-            <span class="badge">3 уровня</span>
-          </div>
-          <h3>Честная стоимость владения</h3>
-          <p>
-            Переключайте режимы Поездки, Все траты и Полное владение в одно касание.
-            Приложение считает цену километра и потерю цены между покупкой и текущей оценкой авто.
-          </p>
-        </article>
-
-        <article class="card feature-card">
-          <div class="feature-top">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M5 19V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v14"></path>
-                <path d="M3 19h15"></path>
-                <path d="M8 7h5v4H8z"></path>
-                <path d="M16 7h1.5a2 2 0 0 1 2 2v6.5a1.5 1.5 0 0 0 3 0V10l-2-2"></path>
-              </svg>
-            </div>
-            <span class="badge">ДВС и электро</span>
-          </div>
-          <h3>Расход в л/100&nbsp;км и кВтч/100</h3>
-          <p>
-            Расчет идет по интервалам от полного бака или заряда. Поддерживаются бензин, дизель, газ,
-            гибрид и электромобили, с отметкой пропущенной заправки, чтобы не ломать статистику.
-          </p>
-        </article>
-
-        <article class="card feature-card">
-          <div class="feature-top">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
-              </svg>
-            </div>
-            <span class="badge">ТО и ОСАГО</span>
-          </div>
-          <h3>Напоминания и прогноз ТО</h3>
-          <p>
-            Готовые регламенты и свои правила по пробегу и дате, контроль полисов ОСАГО и КАСКО,
-            журнал выполненных работ и прогноз примерной даты замены по вашему темпу пробега.
-          </p>
-        </article>
-
-        <article class="card feature-card">
-          <div class="feature-top">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <path d="M14 2v6h6"></path>
-                <path d="M8 13h8"></path>
-                <path d="M8 17h5"></path>
-              </svg>
-            </div>
-            <span class="badge badge-accent">Накатом Pro</span>
-          </div>
-          <h3>PDF-отчет для продажи</h3>
-          <p>
-            Собирает историю обслуживания и ремонтов с датами и пробегами в аккуратный PDF-документ.
-            Личные суммы можно скрыть одним тумблером, чтобы показать отчет покупателю.
-          </p>
-        </article>
-
-        <article class="card feature-card">
-          <div class="feature-top">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M17.5 19H7a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17.2 9.5a4.5 4.5 0 0 1 .3 9.5z"></path>
-              </svg>
-            </div>
-            <span class="badge">Ваши данные</span>
-          </div>
-          <h3>JSON-бэкап, CSV и личный iCloud</h3>
-          <p>
-            Экспорт в CSV для российского Excel и полная локальная резервная копия (JSON) бесплатны всегда.
-            В Накатом Pro включается синхронизация через ваш личный приватный iCloud.
-          </p>
-        </article>
-      </div>
-
-      <div class="tiers-grid">
-        <div class="card tier-card tier-free">
-          <h3>Доступно бесплатно</h3>
-          <ul class="tier-list">
-            <li>1 активный автомобиль, бесплатный архив проданных машин и любое число записей</li>
-            <li>Офлайн-сканирование QR-кода чека ФНС с фонариком</li>
-            <li>Базовый расход топлива и сводка за текущий месяц</li>
-            <li>До 3 активных напоминаний ТО и ОСАГО</li>
-            <li>Экспорт в CSV и локальная резервная копия (JSON)</li>
-          </ul>
+      <div class="panel">
+        <div class="tablist" role="tablist" aria-label="Экраны приложения Накатом">
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" tabindex="0" data-screen-index="0">Обзор</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" tabindex="-1" data-screen-index="1">Аналитика</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" tabindex="-1" data-screen-index="2">QR-чек</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" tabindex="-1" data-screen-index="3">ТО</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" tabindex="-1" data-screen-index="4">PDF-отчет</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" tabindex="-1" data-screen-index="5">Гараж</button>
         </div>
-        <div class="card tier-card">
-          <h3>Накатом Pro</h3>
-          <ul class="tier-list">
-            <li>Любое число активных автомобилей в гараже</li>
-            <li>Аналитика за квартал, год и все время, цена 1&nbsp;км, графики и потеря цены</li>
-            <li>PDF-отчет "История для продажи" со скрытием сумм</li>
-            <li>До 5 фото чеков и заказ-нарядов на запись, свои категории расходов</li>
-            <li>Любое число правил ТО, прогноз даты замены и синхронизация через личный iCloud</li>
-          </ul>
+
+        <div class="showcase-stage" role="tabpanel" aria-live="polite">
+          <div class="showcase-media">
+            <img id="showcase-img" class="showcase-screen" src="assets/screens/01_overview.webp" alt="Главный экран Обзор в Накатом: общая сумма, цена километра, средний расход и ближайшие работы по ТО" width="560" height="1213" loading="lazy">
+          </div>
+
+          <div class="showcase-copy">
+            <h3 id="showcase-title">Главный экран с ключевыми цифрами</h3>
+            <p id="showcase-desc" class="showcase-desc">
+              На одном экране собраны расходы за период, цена одного километра, средний расход топлива и статус ближайшего ТО.
+            </p>
+            <ul id="showcase-points" class="check-list">
+              <li>Переключение периодов: месяц, квартал, год и все время</li>
+              <li>Три режима стоимости владения в одно касание: Поездки, Все траты, Владение</li>
+              <li>Разбивка трат по категориям и сравнение с прошлым периодом по равному числу дней</li>
+            </ul>
+            <div class="showcase-pager">
+              <button type="button" id="showcase-prev" class="pager-btn" aria-label="Предыдущий экран">Назад</button>
+              <button type="button" id="showcase-next" class="pager-btn" aria-label="Следующий экран">Дальше</button>
+              <span id="showcase-status" class="pager-status">1 из 6</span>
+            </div>
+          </div>
         </div>
       </div>
-      <p class="tier-note">
-        После отмены подписки все внесенные записи, архив машин, экспорт в CSV и локальная резервная копия остаются доступны.
+    </section>
+
+    <section id="tco" class="section" aria-labelledby="tco-heading">
+      <div class="section-header">
+        <h2 id="tco-heading" class="section-title">Три уровня стоимости владения</h2>
+        <span class="section-meta">Формула расчета в ₽/мес и ₽/км</span>
+      </div>
+      <p class="section-lead">
+        Не все траты на машину одинаковы. Накатом разделяет дорожные расходы, полный денежный поток и потерю цены при владении.
       </p>
+
+      <div class="panel tco-layout">
+        <div class="tco-explain">
+          <div class="mode-switch" role="group" aria-label="Режим расчета стоимости владения">
+            <button type="button" class="mode-btn" data-tco-mode="driving" aria-pressed="false">Поездки</button>
+            <button type="button" class="mode-btn" data-tco-mode="all" aria-pressed="true">Все траты</button>
+            <button type="button" class="mode-btn" data-tco-mode="full" aria-pressed="false">Полное владение</button>
+          </div>
+
+          <h3 id="tco-title">Все траты: реальный денежный поток</h3>
+          <p id="tco-desc">
+            К дорожным расходам добавляются ТО, запчасти, шины, полисы ОСАГО и КАСКО, налоги, штрафы, прочие траты и ваши собственные категории.
+          </p>
+          <div id="tco-formula" class="tco-formula">Все траты = Поездки + ТО + Запчасти + Шины + Страховка + Налоги + Прочее</div>
+          <p id="tco-note" class="tco-note">
+            Показывает точную сумму, которая ушла из кошелька на машину за выбранный период.
+          </p>
+        </div>
+
+        <div class="tco-diagram-wrap">
+          <svg class="tco-svg" viewBox="0 0 420 222" role="img" aria-label="Схема трех слоев стоимости владения: Поездки, Расходы владения и Потеря цены">
+            <text x="4" y="18" fill="var(--text-secondary)" font-size="13" font-weight="600">Состав слоев в формуле</text>
+
+            <g class="tco-layer" data-tco-layer="driving">
+              <rect class="tco-layer-box" x="4" y="30" width="412" height="52" rx="10"></rect>
+              <rect class="tco-bar" x="14" y="42" width="170" height="12" rx="4" fill="var(--cat-fuel)"></rect>
+              <rect class="tco-bar" x="188" y="42" width="56" height="12" rx="4" fill="var(--cat-wash)"></rect>
+              <rect class="tco-bar" x="248" y="42" width="64" height="12" rx="4" fill="var(--cat-parking)"></rect>
+              <text x="14" y="72" fill="var(--text)" font-size="13" font-weight="600">1. Поездки</text>
+              <text x="404" y="72" text-anchor="end" fill="var(--text-secondary)" font-size="12">Топливо, мойка, парковка</text>
+            </g>
+
+            <g class="tco-layer" data-tco-layer="ownership">
+              <rect class="tco-layer-box" x="4" y="92" width="412" height="52" rx="10"></rect>
+              <rect class="tco-bar" x="14" y="104" width="118" height="12" rx="4" fill="var(--cat-service)"></rect>
+              <rect class="tco-bar" x="136" y="104" width="72" height="12" rx="4" fill="var(--cat-parts)"></rect>
+              <rect class="tco-bar" x="212" y="104" width="48" height="12" rx="4" fill="var(--cat-tires)"></rect>
+              <rect class="tco-bar" x="264" y="104" width="64" height="12" rx="4" fill="var(--cat-insurance)"></rect>
+              <rect class="tco-bar" x="332" y="104" width="42" height="12" rx="4" fill="var(--cat-taxes)"></rect>
+              <rect class="tco-bar" x="378" y="104" width="26" height="12" rx="4" fill="var(--cat-other)"></rect>
+              <text x="14" y="134" fill="var(--text)" font-size="13" font-weight="600">2. Содержание</text>
+              <text x="404" y="134" text-anchor="end" fill="var(--text-secondary)" font-size="12">ТО, запчасти, шины, полисы</text>
+            </g>
+
+            <g class="tco-layer is-dimmed" data-tco-layer="depreciation">
+              <rect class="tco-layer-box" x="4" y="154" width="412" height="56" rx="10"></rect>
+              <rect class="tco-bar" x="14" y="166" width="268" height="12" rx="4" fill="var(--cat-depr)"></rect>
+              <text x="14" y="198" fill="var(--text)" font-size="13" font-weight="600">3. Потеря цены</text>
+              <text x="404" y="198" text-anchor="end" fill="var(--text-secondary)" font-size="12">Покупка минус оценка (от 30 дн.)</text>
+            </g>
+          </svg>
+
+          <div class="tco-chips" aria-label="Категории в выбранном режиме">
+            <span class="cat-chip" data-chip-layer="driving"><span class="cat-swatch cat-fuel" aria-hidden="true"></span>Топливо</span>
+            <span class="cat-chip" data-chip-layer="driving"><span class="cat-swatch cat-wash" aria-hidden="true"></span>Мойка</span>
+            <span class="cat-chip" data-chip-layer="driving"><span class="cat-swatch cat-parking" aria-hidden="true"></span>Парковка</span>
+            <span class="cat-chip" data-chip-layer="ownership"><span class="cat-swatch cat-service" aria-hidden="true"></span>ТО и сервис</span>
+            <span class="cat-chip" data-chip-layer="ownership"><span class="cat-swatch cat-parts" aria-hidden="true"></span>Запчасти</span>
+            <span class="cat-chip" data-chip-layer="ownership"><span class="cat-swatch cat-tires" aria-hidden="true"></span>Шины</span>
+            <span class="cat-chip" data-chip-layer="ownership"><span class="cat-swatch cat-insurance" aria-hidden="true"></span>Страховка</span>
+            <span class="cat-chip" data-chip-layer="ownership"><span class="cat-swatch cat-taxes" aria-hidden="true"></span>Налоги</span>
+            <span class="cat-chip is-dimmed" data-chip-layer="depreciation"><span class="cat-swatch cat-depr" aria-hidden="true"></span>Потеря цены</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="qr-flow" class="section" aria-labelledby="qr-heading">
+      <div class="section-header">
+        <h2 id="qr-heading" class="section-title">Чек АЗС по QR ФНС без интернета</h2>
+        <span class="section-meta">0 запросов на серверы</span>
+      </div>
+      <p class="section-lead">
+        Российский фискальный QR уже содержит сумму, дату и номер документа. Накатом разбирает его прямо на iPhone.
+      </p>
+
+      <div class="panel">
+        <div class="flow-diagram-desktop">
+          <svg viewBox="0 0 920 84" role="img" aria-label="Схема из четырех шагов: камера iPhone, офлайн-парсинг строки ФНС, заполнение формы с проверкой дублей и расчет расхода от полного бака">
+            <line x1="80" y1="42" x2="840" y2="42" stroke="var(--border-strong)" stroke-width="2" stroke-dasharray="6 6"></line>
+
+            <g transform="translate(20, 12)">
+              <rect width="176" height="60" rx="12" fill="var(--bg)" stroke="var(--border)" stroke-width="1"></rect>
+              <rect x="14" y="15" width="30" height="30" rx="8" fill="var(--accent-soft)"></rect>
+              <rect x="21" y="22" width="6" height="6" rx="1" fill="none" stroke="var(--accent)" stroke-width="1.6"></rect>
+              <rect x="31" y="22" width="6" height="6" rx="1" fill="none" stroke="var(--accent)" stroke-width="1.6"></rect>
+              <rect x="21" y="32" width="6" height="6" rx="1" fill="none" stroke="var(--accent)" stroke-width="1.6"></rect>
+              <path d="M31 32h6v6h-6z" fill="var(--accent)"></path>
+              <text x="54" y="28" fill="var(--text)" font-size="13" font-weight="700">1. Камера</text>
+              <text x="54" y="45" fill="var(--text-secondary)" font-size="12">QR и фонарик</text>
+            </g>
+
+            <polygon points="214,36 226,42 214,48" fill="var(--accent)"></polygon>
+
+            <g transform="translate(242, 12)">
+              <rect width="196" height="60" rx="12" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5"></rect>
+              <rect x="14" y="15" width="30" height="30" rx="8" fill="var(--ok-soft)"></rect>
+              <path d="M23 30l4 4 8-8" fill="none" stroke="var(--ok)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <text x="54" y="28" fill="var(--text)" font-size="13" font-weight="700">2. Парсер офлайн</text>
+              <text x="54" y="45" fill="var(--ok)" font-size="12" font-weight="600">0 запросов в сеть</text>
+            </g>
+
+            <polygon points="456,36 468,42 456,48" fill="var(--accent)"></polygon>
+
+            <g transform="translate(484, 12)">
+              <rect width="196" height="60" rx="12" fill="var(--bg)" stroke="var(--border)" stroke-width="1"></rect>
+              <rect x="14" y="15" width="30" height="30" rx="8" fill="var(--accent-soft)"></rect>
+              <path d="M22 25h14M22 31h10M22 37h12" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"></path>
+              <text x="54" y="28" fill="var(--text)" font-size="13" font-weight="700">3. Форма и дубли</text>
+              <text x="54" y="45" fill="var(--text-secondary)" font-size="12">Сумма, дата, объем</text>
+            </g>
+
+            <polygon points="698,36 710,42 698,48" fill="var(--accent)"></polygon>
+
+            <g transform="translate(726, 12)">
+              <rect width="174" height="60" rx="12" fill="var(--bg)" stroke="var(--border)" stroke-width="1"></rect>
+              <rect x="14" y="15" width="30" height="30" rx="8" fill="var(--accent-soft)"></rect>
+              <path d="M20 38l6-7 5 4 7-10" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <text x="54" y="28" fill="var(--text)" font-size="13" font-weight="700">4. Расход</text>
+              <text x="54" y="45" fill="var(--text-secondary)" font-size="12">л/100 и кВтч/100</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="flow-steps">
+          <div class="flow-step">
+            <span class="flow-step-num">01</span>
+            <h3>Наводите камеру на чек</h3>
+            <p>Подходит стандартный квадратный QR российского кассового чека. В темноте на АЗС включается фонарик.</p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step-num">02</span>
+            <h3>Разбор строки на iPhone</h3>
+            <p>Строка вида <code>t=...&amp;s=...&amp;fn=...</code> читается локально. Работает на подземной парковке и за городом без связи.</p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step-num">03</span>
+            <h3>Автоподстановка и антидубль</h3>
+            <p>Сумма, дата и время заполняются сами; цена за литр или кВтч пересчитывает объем. Повторный чек приложение заметит сразу.</p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step-num">04</span>
+            <h3>Честный средний расход</h3>
+            <p>Расход в л/100 км и кВтч/100 км считается между полными баками. Пропущенную заправку можно отметить одним тумблером.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="garage" class="section" aria-labelledby="garage-heading">
+      <div class="section-header">
+        <h2 id="garage-heading" class="section-title">3D-гараж и офлайн-каталог</h2>
+        <span class="section-meta">4 кузова здесь, 10 типов в приложении</span>
+      </div>
+      <p class="section-lead">
+        Попробуйте подобрать тип кузова и цвет металлик, как в карточке автомобиля. Можно также поставить фото своей машины.
+      </p>
+
+      <div class="panel">
+        <div class="garage-stage">
+          <div class="studio-backdrop">
+            <img id="garage-img" class="studio-car" src="assets/bodies/crossover-cobalt.webp" alt="Студийный 3D-силуэт в Накатом: Кроссовер, цвет: Синий" width="560" height="256" loading="lazy">
+            <div class="studio-floor" aria-hidden="true"></div>
+            <p id="garage-caption" class="studio-caption">Кроссовер, цвет: Синий</p>
+          </div>
+
+          <div>
+            <div class="control-group">
+              <span class="control-label">Тип кузова</span>
+              <div class="body-grid" role="group" aria-label="Выбор типа кузова">
+                <button type="button" class="body-btn" data-body="crossover" aria-pressed="true">Кроссовер</button>
+                <button type="button" class="body-btn" data-body="sedan" aria-pressed="false">Седан</button>
+                <button type="button" class="body-btn" data-body="hatchback" aria-pressed="false">Хэтчбек</button>
+                <button type="button" class="body-btn" data-body="moto" aria-pressed="false">Мотоцикл</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Цвет кузова (7 оттенков)</span>
+              <div class="paint-row" role="group" aria-label="Выбор цвета кузова">
+                <button type="button" class="paint-btn" data-paint="white" aria-pressed="false" aria-label="Белый"><span class="paint-dot paint-white"></span></button>
+                <button type="button" class="paint-btn" data-paint="silver" aria-pressed="false" aria-label="Серебристый"><span class="paint-dot paint-silver"></span></button>
+                <button type="button" class="paint-btn" data-paint="graphite" aria-pressed="false" aria-label="Графит"><span class="paint-dot paint-graphite"></span></button>
+                <button type="button" class="paint-btn" data-paint="black" aria-pressed="false" aria-label="Черный"><span class="paint-dot paint-black"></span></button>
+                <button type="button" class="paint-btn" data-paint="cobalt" aria-pressed="true" aria-label="Синий"><span class="paint-dot paint-cobalt"></span></button>
+                <button type="button" class="paint-btn" data-paint="red" aria-pressed="false" aria-label="Красный"><span class="paint-dot paint-red"></span></button>
+                <button type="button" class="paint-btn" data-paint="green" aria-pressed="false" aria-label="Зеленый"><span class="paint-dot paint-green"></span></button>
+              </div>
+              <p class="garage-subnote">
+                Колеса и стекла остаются нейтральными, перекрашивается только кузов по маске.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-rail" aria-label="Фактические параметры офлайн-каталога">
+          <div class="spec-item">
+            <span class="spec-value">73</span>
+            <span class="spec-label">марки в офлайн-каталоге с поиском на русском и латинице</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-value">739</span>
+            <span class="spec-label">моделей с типом кузова, видом топлива и объемом бака</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-value">4</span>
+            <span class="spec-label">формата госномеров: РФ авто, РФ мото, Казахстан, Беларусь</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-value">5</span>
+            <span class="spec-label">валют (₽, ₸, Br, $, €) и 5 типов топлива, включая гибрид и электро</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="maintenance" class="section" aria-labelledby="maintenance-heading">
+      <div class="section-header">
+        <h2 id="maintenance-heading" class="section-title">От регламента ТО до PDF при продаже</h2>
+        <span class="section-meta">Локальные уведомления iOS</span>
+      </div>
+      <p class="section-lead">
+        Регулярное обслуживание фиксируется один раз и сразу работает на две задачи: не пропустить замену и подтвердить историю покупателю.
+      </p>
+
+      <div class="panel">
+        <div class="flow-diagram-desktop">
+          <svg viewBox="0 0 920 84" role="img" aria-label="Цикл обслуживания в Накатом: 10 готовых регламентов, напоминания по пробегу и дате, прогноз по темпу и выгрузка PDF-отчета для покупателя">
+            <line x1="80" y1="42" x2="840" y2="42" stroke="var(--border-strong)" stroke-width="2" stroke-dasharray="6 6"></line>
+
+            <g transform="translate(20, 12)">
+              <rect width="194" height="60" rx="12" fill="var(--bg)" stroke="var(--border)" stroke-width="1"></rect>
+              <text x="16" y="28" fill="var(--text)" font-size="13" font-weight="700">10 готовых шаблонов</text>
+              <text x="16" y="45" fill="var(--text-secondary)" font-size="12">Под ДВС, гибрид, электро</text>
+            </g>
+
+            <polygon points="226,36 238,42 226,48" fill="var(--accent)"></polygon>
+
+            <g transform="translate(250, 12)">
+              <rect width="204" height="60" rx="12" fill="var(--bg)" stroke="var(--border)" stroke-width="1"></rect>
+              <text x="16" y="28" fill="var(--text)" font-size="13" font-weight="700">Пробег, дата, полисы</text>
+              <text x="16" y="45" fill="var(--warn)" font-size="12" font-weight="600">ОСАГО и КАСКО: 14 / 3 / 0 дн.</text>
+            </g>
+
+            <polygon points="466,36 478,42 466,48" fill="var(--accent)"></polygon>
+
+            <g transform="translate(490, 12)">
+              <rect width="196" height="60" rx="12" fill="var(--bg)" stroke="var(--border)" stroke-width="1"></rect>
+              <text x="16" y="28" fill="var(--text)" font-size="13" font-weight="700">Прогноз даты (Pro)</text>
+              <text x="16" y="45" fill="var(--text-secondary)" font-size="12">По вашему темпу езды</text>
+            </g>
+
+            <polygon points="698,36 710,42 698,48" fill="var(--accent)"></polygon>
+
+            <g transform="translate(722, 12)">
+              <rect width="178" height="60" rx="12" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5"></rect>
+              <text x="16" y="28" fill="var(--text)" font-size="13" font-weight="700">PDF для продажи</text>
+              <text x="16" y="45" fill="var(--accent)" font-size="12" font-weight="600">Суммы скрываются</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="flow-steps">
+          <div class="flow-step">
+            <span class="flow-step-num">01</span>
+            <h3>Готовые регламенты</h3>
+            <p>Масло, фильтры, колодки, тормозная жидкость, свечи, шиномонтаж, ОСАГО, техосмотр и диагностика батареи для электрокаров.</p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step-num">02</span>
+            <h3>Напоминания без серверов</h3>
+            <p>Уведомления планируются локально на iPhone по километрам, дате или сроку действия полисов ОСАГО и КАСКО (за 14, 3 и 0 дней).</p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step-num">03</span>
+            <h3>Прогноз примерной даты</h3>
+            <p>В Накатом Pro приложение оценивает ваш темп пробега по истории записей и подсказывает примерный месяц следующей замены.</p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step-num">04</span>
+            <h3>Журнал и PDF-отчет</h3>
+            <p>Выполненные работы попадают в журнал и расходы. При продаже машины собирается PDF с датами и пробегами, где личные суммы можно скрыть.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans" class="section" aria-labelledby="plans-heading">
+      <div class="section-header">
+        <h2 id="plans-heading" class="section-title">Бесплатно и Накатом Pro</h2>
+        <span class="section-meta">Ваши записи всегда остаются у вас</span>
+      </div>
+      <p class="section-lead">
+        Базовый учет, сканер QR ФНС, архив проданных авто и выгрузка данных бесплатны без ограничений по сроку.
+      </p>
+
+      <div class="panel">
+        <div class="table-scroll">
+          <table class="plan-table">
+            <thead>
+              <tr>
+                <th scope="col">Возможность</th>
+                <th scope="col">Бесплатно</th>
+                <th scope="col" class="col-pro">Накатом Pro</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Активные автомобили в гараже</th>
+                <td>1 автомобиль</td>
+                <td class="val-pro">Без ограничений</td>
+              </tr>
+              <tr>
+                <th scope="row">Архив проданных авто и число записей</th>
+                <td class="val-ok">Без ограничений</td>
+                <td class="val-ok">Без ограничений</td>
+              </tr>
+              <tr>
+                <th scope="row">Офлайн-сканер QR-кодов чеков ФНС</th>
+                <td class="val-ok">Включено</td>
+                <td class="val-ok">Включено</td>
+              </tr>
+              <tr>
+                <th scope="row">Поездки, Все траты и средний расход</th>
+                <td>Текущий месяц</td>
+                <td class="val-pro">Месяц, квартал, год, все время</td>
+              </tr>
+              <tr>
+                <th scope="row">Цена 1 км, графики и потеря цены</th>
+                <td>В Pro</td>
+                <td class="val-pro">Включено</td>
+              </tr>
+              <tr>
+                <th scope="row">Напоминания ТО, ОСАГО и КАСКО</th>
+                <td>До 3 активных правил</td>
+                <td class="val-pro">Без ограничений и прогноз даты</td>
+              </tr>
+              <tr>
+                <th scope="row">Фото чеков и заказ-нарядов</th>
+                <td>Просмотр сохраненных</td>
+                <td class="val-pro">До 5 фото на запись</td>
+              </tr>
+              <tr>
+                <th scope="row">Категории расходов</th>
+                <td>9 системных</td>
+                <td class="val-pro">Любое число своих категорий</td>
+              </tr>
+              <tr>
+                <th scope="row">PDF-отчет для покупателя</th>
+                <td>В Pro</td>
+                <td class="val-pro">Включено (со скрытием сумм)</td>
+              </tr>
+              <tr>
+                <th scope="row">Синхронизация через личный iCloud</th>
+                <td>В Pro</td>
+                <td class="val-pro">Включено</td>
+              </tr>
+              <tr>
+                <th scope="row">Экспорт CSV (Excel) и копия JSON</th>
+                <td class="val-ok">Всегда бесплатно</td>
+                <td class="val-ok">Всегда бесплатно</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="table-footnote">
+          Оформить Накатом Pro можно в App Store: помесячно, на год или разовым платежом навсегда.
+          После отмены подписки все внесенные записи, архив машин, экспорт CSV и локальная копия JSON остаются доступны.
+        </p>
+      </div>
+    </section>
+
+    <section id="privacy-arch" class="section" aria-labelledby="privacy-arch-heading">
+      <div class="section-header">
+        <h2 id="privacy-arch-heading" class="section-title">Где лежат ваши данные</h2>
+        <span class="section-meta">Карточка App Store: "Данные не собираются"</span>
+      </div>
+      <p class="section-lead">
+        У Накатом нет собственных серверов, аккаунтов и рекламных SDK. Вся база живет на вашем iPhone.
+      </p>
+
+      <div class="arch-diagram-box">
+        <svg class="arch-svg-desktop" viewBox="0 0 880 296" role="img" aria-label="Схема потоков данных Накатом: все записи хранятся на вашем iPhone в SwiftData, опционально синхронизируются с вашим личным Apple iCloud, выгружаются только через системное меню Поделиться, на серверы разработчика передается 0 байт">
+          <rect x="20" y="20" width="310" height="192" rx="16" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5"></rect>
+          <text x="42" y="54" fill="var(--text)" font-size="16" font-weight="700">Ваш iPhone (локально)</text>
+          <text x="42" y="84" fill="var(--text-secondary)" font-size="13">База SwiftData: авто, расходы, ТО, фото</text>
+          <text x="42" y="108" fill="var(--text-secondary)" font-size="13">Офлайн-парсер QR чеков ФНС</text>
+          <text x="42" y="132" fill="var(--text-secondary)" font-size="13">Локальные уведомления iOS</text>
+          <text x="42" y="184" fill="var(--ok)" font-size="13" font-weight="600">0 аналитических и рекламных SDK</text>
+
+          <line x1="330" y1="66" x2="538" y2="66" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 5"></line>
+          <polygon points="538,60 550,66 538,72" fill="var(--accent)"></polygon>
+          <polygon points="342,60 330,66 342,72" fill="var(--accent)"></polygon>
+          <text x="440" y="54" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="600">По желанию (Pro)</text>
+
+          <rect x="556" y="20" width="304" height="90" rx="16" fill="var(--bg)" stroke="var(--border)" stroke-width="1"></rect>
+          <text x="578" y="48" fill="var(--text)" font-size="15" font-weight="700">Ваш личный iCloud</text>
+          <text x="578" y="71" fill="var(--text-secondary)" font-size="13">Приватный контейнер Apple CloudKit.</text>
+          <text x="578" y="92" fill="var(--text-secondary)" font-size="13">Доступ только у вашего Apple ID.</text>
+
+          <line x1="330" y1="168" x2="538" y2="168" stroke="var(--border-strong)" stroke-width="2"></line>
+          <polygon points="538,162 550,168 538,174" fill="var(--border-strong)"></polygon>
+          <text x="440" y="156" text-anchor="middle" fill="var(--text-secondary)" font-size="12">По вашему нажатию</text>
+
+          <rect x="556" y="126" width="304" height="86" rx="16" fill="var(--bg)" stroke="var(--border)" stroke-width="1"></rect>
+          <text x="578" y="154" fill="var(--text)" font-size="15" font-weight="700">Системное Поделиться</text>
+          <text x="578" y="177" fill="var(--text-secondary)" font-size="13">CSV для Excel, копия JSON, PDF-отчет.</text>
+          <text x="578" y="197" fill="var(--text-secondary)" font-size="13">Куда отправить, решаете вы сами.</text>
+
+          <rect x="20" y="228" width="840" height="54" rx="12" fill="var(--danger-soft)" stroke="var(--danger)" stroke-width="1"></rect>
+          <text x="42" y="252" fill="var(--danger)" font-size="14" font-weight="700">Серверы разработчика и сторонние трекеры: 0 байт</text>
+          <text x="42" y="271" fill="var(--text-secondary)" font-size="12">PrivacyInfo.xcprivacy: NSPrivacyTracking = false, NSPrivacyCollectedDataTypes = []</text>
+        </svg>
+
+        <svg class="arch-svg-mobile" viewBox="0 0 340 436" role="img" aria-label="Схема потоков данных Накатом: все записи на вашем iPhone, опционально в вашем личном iCloud, экспорт только по нажатию, на серверы разработчика 0 байт">
+          <rect x="8" y="8" width="324" height="128" rx="14" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5"></rect>
+          <text x="24" y="34" fill="var(--text)" font-size="15" font-weight="700">Ваш iPhone (локально)</text>
+          <text x="24" y="56" fill="var(--text-secondary)" font-size="13">База SwiftData: авто, расходы, ТО, фото</text>
+          <text x="24" y="76" fill="var(--text-secondary)" font-size="13">Офлайн-парсер QR ФНС и уведомления</text>
+          <text x="24" y="102" fill="var(--ok)" font-size="13" font-weight="600">0 аналитических и рекламных SDK</text>
+
+          <line x1="170" y1="136" x2="170" y2="168" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"></line>
+          <polygon points="164,164 170,174 176,164" fill="var(--accent)"></polygon>
+          <text x="182" y="158" fill="var(--accent)" font-size="12" font-weight="600">По желанию (Pro)</text>
+
+          <rect x="8" y="176" width="324" height="78" rx="14" fill="var(--bg)" stroke="var(--border)" stroke-width="1"></rect>
+          <text x="24" y="202" fill="var(--text)" font-size="14" font-weight="700">Ваш личный iCloud (CloudKit)</text>
+          <text x="24" y="224" fill="var(--text-secondary)" font-size="13">Доступ только у вашего Apple ID.</text>
+          <text x="24" y="242" fill="var(--text-secondary)" font-size="13">Разработчик не видит ваши данные.</text>
+
+          <line x1="170" y1="254" x2="170" y2="282" stroke="var(--border-strong)" stroke-width="2"></line>
+          <polygon points="164,278 170,288 176,278" fill="var(--border-strong)"></polygon>
+          <text x="182" y="274" fill="var(--text-secondary)" font-size="12">По вашему нажатию</text>
+
+          <rect x="8" y="290" width="324" height="62" rx="14" fill="var(--bg)" stroke="var(--border)" stroke-width="1"></rect>
+          <text x="24" y="315" fill="var(--text)" font-size="14" font-weight="700">Экспорт через Поделиться</text>
+          <text x="24" y="336" fill="var(--text-secondary)" font-size="13">CSV для Excel, копия JSON, PDF-отчет.</text>
+
+          <rect x="8" y="368" width="324" height="60" rx="12" fill="var(--danger-soft)" stroke="var(--danger)" stroke-width="1"></rect>
+          <text x="24" y="393" fill="var(--danger)" font-size="14" font-weight="700">Серверы разработчика: 0 байт</text>
+          <text x="24" y="413" fill="var(--text-secondary)" font-size="12">NSPrivacyTracking = false, 0 типов данных</text>
+        </svg>
+
+        <div class="arch-footer">
+          <span>Регистрация, почта и номер телефона в приложении не нужны.</span>
+          <a class="prose-link" href="privacy.html">Читать полную политику конфиденциальности</a>
+        </div>
+      </div>
     </section>
 
     <section id="support" class="section" aria-labelledby="support-heading">
-      <div class="section-head">
+      <div class="section-header">
         <h2 id="support-heading" class="section-title">Поддержка</h2>
-        <span class="section-tag">Support</span>
+        <span class="section-meta">Отвечает разработчик</span>
       </div>
-      <div class="card support-card">
-        <p class="section-lead" style="margin-bottom: 0;">
-          Если вы заметили ошибку, не распознался QR-код чека, есть вопрос по подписке или предложение по развитию приложения,
-          напишите разработчику напрямую.
+
+      <div class="panel">
+        <p class="section-lead">
+          Если нашли ошибку, не прочитался QR-код чека, есть вопрос по подписке или идея по улучшению, напишите напрямую.
         </p>
 
-        <div class="support-grid">
-          <a class="contact-tile" href="mailto:nakatom.app@gmail.com">
-            <span class="contact-meta">
-              <span class="contact-label">Электронная почта</span>
-              <span class="contact-value">nakatom.app@gmail.com</span>
-            </span>
-            <span class="contact-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M7 17L17 7"></path>
-                <path d="M8 7h9v9"></path>
-              </svg>
-            </span>
+        <div class="support-contacts">
+          <a class="contact-link" href="mailto:nakatom.app@gmail.com">
+            <span class="contact-kind">Электронная почта</span>
+            <span class="contact-handle">nakatom.app@gmail.com</span>
           </a>
 
-          <a class="contact-tile" href="https://t.me/nakatom_app" target="_blank" rel="noopener noreferrer">
-            <span class="contact-meta">
-              <span class="contact-label">Telegram</span>
-              <span class="contact-value">@nakatom_app</span>
-            </span>
-            <span class="contact-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M7 17L17 7"></path>
-                <path d="M8 7h9v9"></path>
-              </svg>
-            </span>
+          <a class="contact-link" href="https://t.me/nakatom_app" target="_blank" rel="noopener noreferrer">
+            <span class="contact-kind">Telegram</span>
+            <span class="contact-handle">@nakatom_app<span class="sr-only"> (откроется в новой вкладке)</span></span>
           </a>
         </div>
 
         <p class="support-tip">
-          Чтобы быстрее разобрать технический вопрос, укажите модель iPhone, версию iOS и номер версии Накатом
-          (он указан внизу экрана Настроек).
+          Чтобы быстрее разобраться в техническом вопросе, укажите модель iPhone, версию iOS и номер версии Накатом (он написан внизу экрана Настроек).
         </p>
 
-        <div class="review-note" lang="en">
-          <p class="review-note-title">Support (English / App Store Review)</p>
+        <div class="support-en" lang="en">
+          <h3>Support in English</h3>
           <p>
-            For user support, bug reports, or App Store Review inquiries regarding Nakatom (Накатом),
-            please contact the developer by email at
-            <a href="mailto:nakatom.app@gmail.com">nakatom.app@gmail.com</a>
-            or on Telegram at
-            <a href="https://t.me/nakatom_app" target="_blank" rel="noopener noreferrer">https://t.me/nakatom_app</a>
-            (@nakatom_app). Typical response time is 24 to 48 hours.
+            For user support, bug reports, or questions about Nakatom (Накатом), email
+            <a class="prose-link" href="mailto:nakatom.app@gmail.com">nakatom.app@gmail.com</a>
+            or message
+            <a class="prose-link" href="https://t.me/nakatom_app" target="_blank" rel="noopener noreferrer">@nakatom_app<span class="sr-only"> (opens in a new tab)</span></a>
+            on Telegram. Typical response time is 24 to 48 hours.
           </p>
         </div>
       </div>
     </section>
 
     <section id="faq" class="section" aria-labelledby="faq-heading">
-      <div class="section-head">
+      <div class="section-header">
         <h2 id="faq-heading" class="section-title">Частые вопросы</h2>
-        <span class="section-tag">Данные, перенос и подписка</span>
+        <span class="section-meta">Перенос, хранение и подписка</span>
       </div>
 
       <div class="faq-list">
         <details class="faq-item" open>
           <summary>
-            <span>Как перенести данные на новый iPhone?</span>
+            <span>Как перенести историю на новый iPhone?</span>
             <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 9l6 6 6-6"></path>
             </svg>
           </summary>
           <div class="faq-body">
             <p>
-              <strong>Через личный iCloud (Накатом Pro):</strong> включите пункт "Синхронизация iCloud" в Настройках приложения на старом iPhone и дождитесь завершения выгрузки.
-              На новом iPhone войдите в тот же аккаунт Apple ID, включите iCloud Drive, откройте Накатом и включите синхронизацию. Записи, правила ТО и фото чеков подтянутся автоматически.
+              <strong>Через личный iCloud (Накатом Pro):</strong> включите синхронизацию iCloud в Настройках приложения на старом iPhone и дождитесь завершения выгрузки.
+              На новом iPhone войдите в тот же Apple ID, откройте Накатом и включите синхронизацию. Записи, правила ТО и фото чеков загрузятся автоматически.
             </p>
             <p>
-              <strong>Бесплатно через локальную копию (JSON):</strong> откройте Настройки, выберите "Резервная копия (JSON)" и нажмите "Сохранить копию".
-              Передайте файл формата .nakatom.json на новый iPhone (например, через AirDrop или Файлы) и выберите "Восстановить из копии".
-              Файл переносит автомобили, записи, категории, правила и журнал ТО; фото чеков синхронизируются только через iCloud.
+              <strong>Бесплатно через локальную копию JSON:</strong> откройте Настройки, выберите "Резервная копия (JSON)" и нажмите "Сохранить копию".
+              Передайте файл формата .nakatom.json на новый iPhone (через AirDrop или Файлы) и выберите "Восстановить из копии".
+              Файл переносит авто, записи, категории, правила и журнал ТО; фото чеков переносятся через iCloud.
             </p>
           </div>
         </details>
 
         <details class="faq-item">
           <summary>
-            <span>Где хранятся мои данные и кто имеет к ним доступ?</span>
+            <span>Где хранятся записи и кто имеет к ним доступ?</span>
             <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 9l6 6 6-6"></path>
             </svg>
           </summary>
           <div class="faq-body">
             <p>
-              Все записи, автомобили, напоминания и фотографии хранятся локально на вашем iPhone.
-              При включенной синхронизации в Накатом Pro копия базы и фото чеков хранятся в вашем личном приватном контейнере iCloud (Apple CloudKit).
+              Все автомобили, расходы, напоминания и фотографии хранятся локально на вашем iPhone.
+              Если вы включили синхронизацию в Накатом Pro, копия базы и фото чеков хранятся в вашем личном приватном контейнере Apple CloudKit.
             </p>
             <p>
-              У разработчика нет собственных серверов с пользовательскими базами и нет доступа к вашему iCloud.
-              Подробности описаны в <a href="privacy.html">Политике конфиденциальности</a>.
+              У разработчика нет серверов с пользовательскими базами и нет доступа к вашему iCloud.
+              Подробности описаны в <a class="prose-link" href="privacy.html">Политике конфиденциальности</a>.
             </p>
           </div>
         </details>
@@ -1077,28 +702,27 @@
           <div class="faq-body">
             <p>
               Подпиской управляет Apple ID. Откройте системные Настройки iPhone, нажмите на ваше имя вверху экрана,
-              перейдите в раздел "Подписки", выберите "Накатом" и нажмите "Отменить подписку".
-              Также открыть это окно можно прямо из приложения: Настройки, раздел "Подписка", строка "Накатом Pro активен".
+              перейдите в "Подписки", выберите "Накатом" и нажмите "Отменить подписку".
+              Эту страницу можно открыть и из самого приложения: Настройки, раздел "Подписка", строка "Накатом Pro активен".
             </p>
             <p>
-              Отменять автопродление нужно минимум за 24&nbsp;часа до окончания текущего оплаченного периода.
-              После завершения срока подписки все ваши записи, архив авто, выгрузка CSV и JSON-копия остаются доступны.
+              Отключать автопродление нужно минимум за 24 часа до конца оплаченного периода.
+              После окончания подписки все записи, архив авто, выгрузка CSV и копия JSON остаются доступны.
             </p>
           </div>
         </details>
 
         <details class="faq-item">
           <summary>
-            <span>Как восстановить покупки после переустановки приложения?</span>
+            <span>Как восстановить покупки после переустановки?</span>
             <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 9l6 6 6-6"></path>
             </svg>
           </summary>
           <div class="faq-body">
             <p>
-              Убедитесь, что на iPhone выполнен вход в тот же аккаунт Apple ID, с которого была оформлена подписка или разовая покупка навсегда.
-              Откройте Накатом, перейдите в Настройки, раздел "Подписка" и нажмите "Восстановить покупки".
-              Повторного списания средств не произойдет.
+              Проверьте, что на iPhone выполнен вход в тот же аккаунт Apple ID, с которого вы оформляли подписку или разовую покупку навсегда.
+              Откройте Накатом, перейдите в Настройки, раздел "Подписка" и нажмите "Восстановить покупки". Повторного списания не будет.
             </p>
           </div>
         </details>
@@ -1110,15 +734,17 @@
     <div class="container footer-inner">
       <div class="footer-copy">
         <span>&copy; 2026 Накатом</span>
-        <span class="dot" aria-hidden="true"></span>
+        <span class="sep" aria-hidden="true"></span>
         <span>iOS-приложение</span>
       </div>
       <div class="footer-links">
         <a href="privacy.html">Политика конфиденциальности</a>
-        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Условия использования (Apple EULA)</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Условия использования (Apple EULA)<span class="sr-only"> (откроется в новой вкладке)</span></a>
         <a href="#support">Поддержка</a>
       </div>
     </div>
   </footer>
+
+  <script src="assets/site.js" defer></script>
 </body>
 </html>
